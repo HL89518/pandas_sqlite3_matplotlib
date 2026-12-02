@@ -405,7 +405,7 @@ print(df)
 
 plt.figure(figsize=(12,6))
 bars=plt.barh(df['movie'],df['box_office_collection'],color='orange')
-plt.xlabel('box office collection(USB)')
+plt.xlabel('box office collection(USD)')
 plt.title('low_rated but High_earning Movies')
 plt.gca().invert_yaxis()
 

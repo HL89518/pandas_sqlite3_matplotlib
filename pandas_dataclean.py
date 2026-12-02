@@ -20,14 +20,41 @@ print('\n\nInformation of the dataset:\n')
 print(df.info())
 
 '''            
-                              Movie  Year  Score  ...  metascore time_minute     Votes
-            0               Hot Rod  2007     39  ...       43.0        88.0   84956.0
-            1            Game Night  2018     85  ...       66.0       100.0  229292.0
-            2  The First Wives Club  1996     49  ...       58.0       103.0   48413.0
-            3           Scary Movie  2000     52  ...       48.0        88.0  254927.0
-            4              Blockers  2018     84  ...       69.0       102.0   78498.0
-            
-            [5 rows x 13 columns]
+                  Movie  Year  Score  ...  metascore time_minute     Votes
+0               Hot Rod  2007     39  ...       43.0        88.0   84956.0
+1            Game Night  2018     85  ...       66.0       100.0  229292.0
+2  The First Wives Club  1996     49  ...       58.0       103.0   48413.0
+3           Scary Movie  2000     52  ...       48.0        88.0  254927.0
+4              Blockers  2018     84  ...       69.0       102.0   78498.0
+
+[5 rows x 13 columns]
+                  Movie  Year  Score  Adjusted Score             Director  \
+0               Hot Rod  2007     39          42.918       Akiva Schaffer   
+1            Game Night  2018     85          99.838   John Francis Daley   
+2  The First Wives Club  1996     49          53.174          Hugh Wilson   
+3           Scary Movie  2000     52          54.973  Keenen Ivory Wayans   
+4              Blockers  2018     84          96.883           Kay Cannon   
+
+                                                Cast  \
+0  Andy Samberg, Jorma Taccone, Bill Hader, Danny...   
+1  Jason Bateman, Rachel McAdams, Kyle Chandler, ...   
+2  Goldie Hawn, Bette Midler, Diane Keaton, Maggi...   
+3  Shawn Wayans, Marlon Wayans, Cheri Oteri, Shan...   
+4  Leslie Mann, Ike Barinholtz, John Cena, Kathry...   
+
+                                           Consensus  Box Office Collection  \
+0  For Rod Kimball (Andy Samberg), performing stu...             14371564.0   
+1  Max and Annie's weekly game night gets kicked ...            117378084.0   
+2  Despondent over the marriage of her ex-husband...            181489203.0   
+3  Defying the very notion of good taste, Scary M...            277200000.0   
+4  Julie, Kayla and Sam are three high school sen...             94523781.0   
+
+  Imdb_genre  IMDB Rating  metascore  time_minute     Votes  
+0     Comedy          6.7       43.0         88.0   84956.0  
+1     Comedy          6.9       66.0        100.0  229292.0  
+2     Comedy          6.4       58.0        103.0   48413.0  
+3     Comedy          6.2       48.0         88.0  254927.0  
+4     Comedy          6.2       69.0        102.0   78498.0  
             
             
             Information of the dataset:
@@ -137,6 +164,42 @@ max_null_count = null_counts.max()
 print("Maximum num of nulls in a row: ",max_null_count)
 print(null_counts.idxmax())        # 缺失值最多的行标签(若有多个，选第一个）
 print(df.loc[null_counts.idxmax()])  # 查看该行内容
+'''
+            #3
+            ----------------------------------Count null values in each row--------------------------------
+            <class 'pandas.Series'>
+            0       0
+            1       0
+            2       0
+            3       0
+            4       0
+                   ..
+            1373    7
+            1374    5
+            1375    6
+            1376    6
+            1377    7
+            Length: 1378, dtype: int64
+            --------------------print max_null_count in a row---------------------
+            Maximum num of nulls in a row:  7
+            782
+            movie                                                         Up for Grabs
+            year                                                                  2004
+            score                                                                   92
+            adjusted_score                                                      92.316
+            director                                                 Michael Wranovics
+            cast                                                                   NaN
+            consensus                During the final leg of Major League Baseball'...
+            box_office_collection                                                  NaN
+            imdb_genre                                                             NaN
+            imdb_rating                                                            NaN
+            metascore                                                              NaN
+            time_minute                                                            NaN
+            votes                                                                  NaN
+            Name: 782, dtype: object
+'''
+
+
 
 print("------------------Num of the rows containing maximum nulls------------------------")
 rows_with_max_nulls=df[null_counts==max_null_count]  #所有缺失值=最大缺失值 的行
@@ -144,13 +207,49 @@ print(rows_with_max_nulls)
 
 row_count=len(rows_with_max_nulls)
 print("Number of rows with maximum", max_null_count,"rows of  null values:" ,row_count)
-
+'''
+                ------------------Num of the rows containing maximum nulls------------------------
+                                    movie  year  score  ...  metascore time_minute votes
+                782          Up for Grabs  2004     92  ...        NaN         NaN   NaN
+                1053           Bisbee '17  2018     93  ...        NaN         NaN   NaN
+                1214                 Fyre  2019     93  ...        NaN         NaN   NaN
+                1260             Shirkers  2018     99  ...        NaN         NaN   NaN
+                1287              76 Days  2020    100  ...        NaN         NaN   NaN
+                1288       Acasa, My Home  2020    100  ...        NaN         NaN   NaN
+                1300           Coded Bias  2020    100  ...        NaN         NaN   NaN
+                1346               Sabaya  2021    100  ...        NaN         NaN   NaN
+                1356      Slay the Dragon  2019    100  ...        NaN         NaN   NaN
+                1373  Welcome to Chechnya  2020    100  ...        NaN         NaN   NaN
+                1377             The Work  2017    100  ...        NaN         NaN   NaN
+                
+                [11 rows x 13 columns]
+                Number of rows with maximum 7 rows of  null values: 11
+'''
 print("\n--------------------drop the rows with maximum null values from the actual dataframe---------------------")
 df.drop(rows_with_max_nulls.index,inplace=True) #drop the rows with maximum null values from the actual dataframe
 print(df.head())
 print(df.tail())
 print('num of rows now:',len(df))
-
+'''
+                    --------------------drop the rows with maximum null values from the actual dataframe---------------------
+                                      movie  year  score  ...  metascore time_minute     votes
+                    0               Hot Rod  2007     39  ...       43.0        88.0   84956.0
+                    1            Game Night  2018     85  ...       66.0       100.0  229292.0
+                    2  The First Wives Club  1996     49  ...       58.0       103.0   48413.0
+                    3           Scary Movie  2000     52  ...       48.0        88.0  254927.0
+                    4              Blockers  2018     84  ...       69.0       102.0   78498.0
+                    
+                    [5 rows x 13 columns]
+                                                                      movie  ...  votes
+                    1371                                         Waste Land  ...    NaN
+                    1372                                       We Were Here  ...    NaN
+                    1374                                         White Riot  ...    NaN
+                    1375                                  The Woman Who Ran  ...    NaN
+                    1376  Woodlands Dark and Days Bewitched: A History o...  ...    NaN
+                    
+                    [5 rows x 13 columns]
+                    num of rows now: 1367
+'''
 
 print('#4')
 print("------------------------------------info about df----------------------------------")
@@ -232,6 +331,8 @@ print('\nTotal num of rows where cast is \'unknown\': ', count)
 
 #check how many missing values after filling
 print('cast column missing values in total after filling: ',df['cast'].isnull().sum())
+
+
 
 '''
             #6
